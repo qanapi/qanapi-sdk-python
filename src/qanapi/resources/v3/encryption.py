@@ -6,10 +6,10 @@ from typing import Dict
 
 import httpx
 
-from ..._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
+from ..._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
 from ..._utils import path_template, maybe_transform, strip_not_given, async_maybe_transform
 from ..._compat import cached_property
-from ...types.v3 import encryption_decrypt_params, encryption_encrypt_params
+from ...types.v3 import encryption_swap_params, encryption_decrypt_params, encryption_encrypt_params
 from ..._resource import SyncAPIResource, AsyncAPIResource
 from ..._response import (
     to_raw_response_wrapper,
@@ -18,6 +18,7 @@ from ..._response import (
     async_to_streamed_response_wrapper,
 )
 from ..._base_client import make_request_options
+from ...types.v3.encryption_swap_response import EncryptionSwapResponse
 from ...types.v3.encryption_decrypt_response import EncryptionDecryptResponse
 from ...types.v3.encryption_encrypt_response import EncryptionEncryptResponse
 
@@ -135,6 +136,52 @@ class EncryptionResource(SyncAPIResource):
             cast_to=EncryptionEncryptResponse,
         )
 
+    def swap(
+        self,
+        target_proxy: str,
+        *,
+        proxy: str,
+        data: SequenceNotStr[str],
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> EncryptionSwapResponse:
+        """
+        Decrypts up to 100 strings with the source encryption configuration and encrypts
+        them again with the target encryption configuration. Each string keeps the
+        classification it was encrypted with, and the caller must have access to that
+        classification. A string that fails does not stop the others: it is returned as
+        null in "data" and reported in "errors" by its index in the request. The
+        x-qanapi-classification and x-qanapi-destination headers are not used by this
+        endpoint.
+
+        Args:
+          data: The encrypted strings to swap, in any order.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not proxy:
+            raise ValueError(f"Expected a non-empty value for `proxy` but received {proxy!r}")
+        if not target_proxy:
+            raise ValueError(f"Expected a non-empty value for `target_proxy` but received {target_proxy!r}")
+        return self._post(
+            path_template("/v3/encryption/{proxy}/swap/{target_proxy}", proxy=proxy, target_proxy=target_proxy),
+            body=maybe_transform({"data": data}, encryption_swap_params.EncryptionSwapParams),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=EncryptionSwapResponse,
+        )
+
 
 class AsyncEncryptionResource(AsyncAPIResource):
     @cached_property
@@ -247,6 +294,52 @@ class AsyncEncryptionResource(AsyncAPIResource):
             cast_to=EncryptionEncryptResponse,
         )
 
+    async def swap(
+        self,
+        target_proxy: str,
+        *,
+        proxy: str,
+        data: SequenceNotStr[str],
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> EncryptionSwapResponse:
+        """
+        Decrypts up to 100 strings with the source encryption configuration and encrypts
+        them again with the target encryption configuration. Each string keeps the
+        classification it was encrypted with, and the caller must have access to that
+        classification. A string that fails does not stop the others: it is returned as
+        null in "data" and reported in "errors" by its index in the request. The
+        x-qanapi-classification and x-qanapi-destination headers are not used by this
+        endpoint.
+
+        Args:
+          data: The encrypted strings to swap, in any order.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not proxy:
+            raise ValueError(f"Expected a non-empty value for `proxy` but received {proxy!r}")
+        if not target_proxy:
+            raise ValueError(f"Expected a non-empty value for `target_proxy` but received {target_proxy!r}")
+        return await self._post(
+            path_template("/v3/encryption/{proxy}/swap/{target_proxy}", proxy=proxy, target_proxy=target_proxy),
+            body=await async_maybe_transform({"data": data}, encryption_swap_params.EncryptionSwapParams),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=EncryptionSwapResponse,
+        )
+
 
 class EncryptionResourceWithRawResponse:
     def __init__(self, encryption: EncryptionResource) -> None:
@@ -257,6 +350,9 @@ class EncryptionResourceWithRawResponse:
         )
         self.encrypt = to_raw_response_wrapper(
             encryption.encrypt,
+        )
+        self.swap = to_raw_response_wrapper(
+            encryption.swap,
         )
 
 
@@ -270,6 +366,9 @@ class AsyncEncryptionResourceWithRawResponse:
         self.encrypt = async_to_raw_response_wrapper(
             encryption.encrypt,
         )
+        self.swap = async_to_raw_response_wrapper(
+            encryption.swap,
+        )
 
 
 class EncryptionResourceWithStreamingResponse:
@@ -282,6 +381,9 @@ class EncryptionResourceWithStreamingResponse:
         self.encrypt = to_streamed_response_wrapper(
             encryption.encrypt,
         )
+        self.swap = to_streamed_response_wrapper(
+            encryption.swap,
+        )
 
 
 class AsyncEncryptionResourceWithStreamingResponse:
@@ -293,4 +395,7 @@ class AsyncEncryptionResourceWithStreamingResponse:
         )
         self.encrypt = async_to_streamed_response_wrapper(
             encryption.encrypt,
+        )
+        self.swap = async_to_streamed_response_wrapper(
+            encryption.swap,
         )

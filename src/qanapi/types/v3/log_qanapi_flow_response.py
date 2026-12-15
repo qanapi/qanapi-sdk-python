@@ -7,7 +7,13 @@ from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
 
-__all__ = ["LogQanapiFlowResponse", "Data", "Link"]
+__all__ = ["LogQanapiFlowResponse", "Data", "DataMetadata", "Link"]
+
+
+class DataMetadata(BaseModel):
+    google_resource_id: Optional[str] = None
+
+    smime_message_id: Optional[str] = None
 
 
 class Data(BaseModel):
@@ -18,6 +24,8 @@ class Data(BaseModel):
     created_at: Optional[datetime] = None
 
     email: Optional[str] = None
+
+    metadata: Optional[DataMetadata] = None
 
     request_id: Optional[str] = None
 

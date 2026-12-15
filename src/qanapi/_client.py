@@ -35,8 +35,7 @@ from ._base_client import (
 )
 
 if TYPE_CHECKING:
-    from .resources import v2, v3
-    from .resources.v2.v2 import V2Resource, AsyncV2Resource
+    from .resources import v3
     from .resources.v3.v3 import V3Resource, AsyncV3Resource
 
 __all__ = ["Timeout", "Transport", "ProxiesTypes", "RequestOptions", "Qanapi", "AsyncQanapi", "Client", "AsyncClient"]
@@ -46,14 +45,12 @@ class Qanapi(SyncAPIClient):
     # client options
     api_key: str
     subdomain: str
-    bearer_token: str | None
 
     def __init__(
         self,
         *,
         api_key: str | None = None,
         subdomain: str | None = None,
-        bearer_token: str | None = None,
         base_url: str | httpx.URL | None = None,
         timeout: float | Timeout | None | NotGiven = not_given,
         max_retries: int = DEFAULT_MAX_RETRIES,
@@ -95,8 +92,6 @@ class Qanapi(SyncAPIClient):
             )
         self.subdomain = subdomain
 
-        self.bearer_token = bearer_token
-
         if base_url is None:
             base_url = os.environ.get("QANAPI_BASE_URL")
         if base_url is None:
@@ -129,12 +124,6 @@ class Qanapi(SyncAPIClient):
         return V3Resource(self)
 
     @cached_property
-    def v2(self) -> V2Resource:
-        from .resources.v2 import V2Resource
-
-        return V2Resource(self)
-
-    @cached_property
     def with_raw_response(self) -> QanapiWithRawResponse:
         return QanapiWithRawResponse(self)
 
@@ -150,19 +139,8 @@ class Qanapi(SyncAPIClient):
     @property
     @override
     def auth_headers(self) -> dict[str, str]:
-        return {**self._api_key_auth, **self._bearer_auth}
-
-    @property
-    def _api_key_auth(self) -> dict[str, str]:
         api_key = self.api_key
         return {"x-qanapi-authorization": api_key}
-
-    @property
-    def _bearer_auth(self) -> dict[str, str]:
-        bearer_token = self.bearer_token
-        if bearer_token is None:
-            return {}
-        return {"Authorization": f"Bearer {bearer_token}"}
 
     @property
     @override
@@ -178,7 +156,6 @@ class Qanapi(SyncAPIClient):
         *,
         api_key: str | None = None,
         subdomain: str | None = None,
-        bearer_token: str | None = None,
         base_url: str | httpx.URL | None = None,
         timeout: float | Timeout | None | NotGiven = not_given,
         http_client: httpx.Client | None = None,
@@ -214,7 +191,6 @@ class Qanapi(SyncAPIClient):
         return self.__class__(
             api_key=api_key or self.api_key,
             subdomain=subdomain or self.subdomain,
-            bearer_token=bearer_token or self.bearer_token,
             base_url=base_url or self.base_url,
             timeout=self.timeout if isinstance(timeout, NotGiven) else timeout,
             http_client=http_client,
@@ -266,14 +242,12 @@ class AsyncQanapi(AsyncAPIClient):
     # client options
     api_key: str
     subdomain: str
-    bearer_token: str | None
 
     def __init__(
         self,
         *,
         api_key: str | None = None,
         subdomain: str | None = None,
-        bearer_token: str | None = None,
         base_url: str | httpx.URL | None = None,
         timeout: float | Timeout | None | NotGiven = not_given,
         max_retries: int = DEFAULT_MAX_RETRIES,
@@ -315,8 +289,6 @@ class AsyncQanapi(AsyncAPIClient):
             )
         self.subdomain = subdomain
 
-        self.bearer_token = bearer_token
-
         if base_url is None:
             base_url = os.environ.get("QANAPI_BASE_URL")
         if base_url is None:
@@ -349,12 +321,6 @@ class AsyncQanapi(AsyncAPIClient):
         return AsyncV3Resource(self)
 
     @cached_property
-    def v2(self) -> AsyncV2Resource:
-        from .resources.v2 import AsyncV2Resource
-
-        return AsyncV2Resource(self)
-
-    @cached_property
     def with_raw_response(self) -> AsyncQanapiWithRawResponse:
         return AsyncQanapiWithRawResponse(self)
 
@@ -370,19 +336,8 @@ class AsyncQanapi(AsyncAPIClient):
     @property
     @override
     def auth_headers(self) -> dict[str, str]:
-        return {**self._api_key_auth, **self._bearer_auth}
-
-    @property
-    def _api_key_auth(self) -> dict[str, str]:
         api_key = self.api_key
         return {"x-qanapi-authorization": api_key}
-
-    @property
-    def _bearer_auth(self) -> dict[str, str]:
-        bearer_token = self.bearer_token
-        if bearer_token is None:
-            return {}
-        return {"Authorization": f"Bearer {bearer_token}"}
 
     @property
     @override
@@ -398,7 +353,6 @@ class AsyncQanapi(AsyncAPIClient):
         *,
         api_key: str | None = None,
         subdomain: str | None = None,
-        bearer_token: str | None = None,
         base_url: str | httpx.URL | None = None,
         timeout: float | Timeout | None | NotGiven = not_given,
         http_client: httpx.AsyncClient | None = None,
@@ -434,7 +388,6 @@ class AsyncQanapi(AsyncAPIClient):
         return self.__class__(
             api_key=api_key or self.api_key,
             subdomain=subdomain or self.subdomain,
-            bearer_token=bearer_token or self.bearer_token,
             base_url=base_url or self.base_url,
             timeout=self.timeout if isinstance(timeout, NotGiven) else timeout,
             http_client=http_client,
@@ -494,12 +447,6 @@ class QanapiWithRawResponse:
 
         return V3ResourceWithRawResponse(self._client.v3)
 
-    @cached_property
-    def v2(self) -> v2.V2ResourceWithRawResponse:
-        from .resources.v2 import V2ResourceWithRawResponse
-
-        return V2ResourceWithRawResponse(self._client.v2)
-
 
 class AsyncQanapiWithRawResponse:
     _client: AsyncQanapi
@@ -512,12 +459,6 @@ class AsyncQanapiWithRawResponse:
         from .resources.v3 import AsyncV3ResourceWithRawResponse
 
         return AsyncV3ResourceWithRawResponse(self._client.v3)
-
-    @cached_property
-    def v2(self) -> v2.AsyncV2ResourceWithRawResponse:
-        from .resources.v2 import AsyncV2ResourceWithRawResponse
-
-        return AsyncV2ResourceWithRawResponse(self._client.v2)
 
 
 class QanapiWithStreamedResponse:
@@ -532,12 +473,6 @@ class QanapiWithStreamedResponse:
 
         return V3ResourceWithStreamingResponse(self._client.v3)
 
-    @cached_property
-    def v2(self) -> v2.V2ResourceWithStreamingResponse:
-        from .resources.v2 import V2ResourceWithStreamingResponse
-
-        return V2ResourceWithStreamingResponse(self._client.v2)
-
 
 class AsyncQanapiWithStreamedResponse:
     _client: AsyncQanapi
@@ -550,12 +485,6 @@ class AsyncQanapiWithStreamedResponse:
         from .resources.v3 import AsyncV3ResourceWithStreamingResponse
 
         return AsyncV3ResourceWithStreamingResponse(self._client.v3)
-
-    @cached_property
-    def v2(self) -> v2.AsyncV2ResourceWithStreamingResponse:
-        from .resources.v2 import AsyncV2ResourceWithStreamingResponse
-
-        return AsyncV2ResourceWithStreamingResponse(self._client.v2)
 
 
 Client = Qanapi

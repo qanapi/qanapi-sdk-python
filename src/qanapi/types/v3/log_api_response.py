@@ -34,6 +34,12 @@ class Data(BaseModel):
 
     status_code: Optional[int] = None
 
+    target_configuration_id: Optional[int] = None
+    """For a swap request, the configuration the data was encrypted to.
+
+    Null for other requests.
+    """
+
 
 class Link(BaseModel):
     active: Optional[bool] = None
