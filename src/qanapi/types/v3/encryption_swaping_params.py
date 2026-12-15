@@ -6,10 +6,10 @@ from typing_extensions import Required, TypedDict
 
 from ..._types import SequenceNotStr
 
-__all__ = ["EncryptionSwapParams"]
+__all__ = ["EncryptionSwapingParams"]
 
 
-class EncryptionSwapParams(TypedDict, total=False):
+class EncryptionSwapingParams(TypedDict, total=False):
     proxy: Required[str]
 
     data: Required[SequenceNotStr[str]]

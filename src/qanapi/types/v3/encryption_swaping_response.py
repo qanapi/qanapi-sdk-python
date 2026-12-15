@@ -4,7 +4,7 @@ from typing import List, Optional
 
 from ..._models import BaseModel
 
-__all__ = ["EncryptionSwapResponse", "Error"]
+__all__ = ["EncryptionSwapingResponse", "Error"]
 
 
 class Error(BaseModel):
@@ -14,7 +14,7 @@ class Error(BaseModel):
     message: str
 
 
-class EncryptionSwapResponse(BaseModel):
+class EncryptionSwapingResponse(BaseModel):
     data: List[Optional[str]]
     """The swapped strings in the same order as the request. A failed string is null."""
 

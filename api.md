@@ -95,7 +95,7 @@ Types:
 from qanapi.types.v3 import (
     EncryptionDecryptResponse,
     EncryptionEncryptResponse,
-    EncryptionSwapResponse,
+    EncryptionSwapingResponse,
 )
 ```
 
@@ -103,7 +103,7 @@ Methods:
 
 - <code title="post /v3/encryption/{proxy}/decrypt">client.v3.encryption.<a href="./src/qanapi/resources/v3/encryption.py">decrypt</a>(proxy, \*\*<a href="src/qanapi/types/v3/encryption_decrypt_params.py">params</a>) -> <a href="./src/qanapi/types/v3/encryption_decrypt_response.py">EncryptionDecryptResponse</a></code>
 - <code title="post /v3/encryption/{proxy}/encrypt">client.v3.encryption.<a href="./src/qanapi/resources/v3/encryption.py">encrypt</a>(proxy, \*\*<a href="src/qanapi/types/v3/encryption_encrypt_params.py">params</a>) -> <a href="./src/qanapi/types/v3/encryption_encrypt_response.py">EncryptionEncryptResponse</a></code>
-- <code title="post /v3/encryption/{proxy}/swap/{targetProxy}">client.v3.encryption.<a href="./src/qanapi/resources/v3/encryption.py">swap</a>(target_proxy, \*, proxy, \*\*<a href="src/qanapi/types/v3/encryption_swap_params.py">params</a>) -> <a href="./src/qanapi/types/v3/encryption_swap_response.py">EncryptionSwapResponse</a></code>
+- <code title="post /v3/encryption/{proxy}/swap/{targetProxy}">client.v3.encryption.<a href="./src/qanapi/resources/v3/encryption.py">swaping</a>(target_proxy, \*, proxy, \*\*<a href="src/qanapi/types/v3/encryption_swaping_params.py">params</a>) -> <a href="./src/qanapi/types/v3/encryption_swaping_response.py">EncryptionSwapingResponse</a></code>
 
 ## Classifications
 
