@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.0.0](https://github.com/qanapi/qanapi-sdk-python/compare/v1.16.0...v2.0.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* remove v2 routes and add v3 swap route
+
+### Features
+
+* remove v2 routes and add v3 swap route ([fae5e0f](https://github.com/qanapi/qanapi-sdk-python/commit/fae5e0fd5ac65961f7cbd33cdce91b411e881408))
+* remove v2 routes and add v3 swap route ([402c24d](https://github.com/qanapi/qanapi-sdk-python/commit/402c24d524c0d0765969a3678e0b0c2c0d82b1a7))
+* rename swap route ([986eba3](https://github.com/qanapi/qanapi-sdk-python/commit/986eba3f4d8f14207dc276479889292ab73072ed))
+* rename swap route ([cbea209](https://github.com/qanapi/qanapi-sdk-python/commit/cbea2098fb039b2db2c55d2a6c632491a90cf4b1))
+
 ## 1.16.0 (2026-09-07)
 
 Full Changelog: [v1.15.0...v1.16.0](https://github.com/qanapi/qanapi-sdk-python/compare/v1.15.0...v1.16.0)
