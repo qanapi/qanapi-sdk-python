@@ -18,6 +18,7 @@ __all__ = [
     "DataFullLogActivityLog",
     "DataFullLogAPILog",
     "DataFullLogQanapiFlowLog",
+    "DataFullLogQanapiFlowLogMetadata",
     "Link",
 ]
 
@@ -59,6 +60,18 @@ class DataFullLogAPILog(BaseModel):
 
     status_code: Optional[int] = None
 
+    target_configuration_id: Optional[int] = None
+    """For a swap request, the configuration the data was encrypted to.
+
+    Null for other requests.
+    """
+
+
+class DataFullLogQanapiFlowLogMetadata(BaseModel):
+    google_resource_id: Optional[str] = None
+
+    smime_message_id: Optional[str] = None
+
 
 class DataFullLogQanapiFlowLog(BaseModel):
     action: Optional[str] = None
@@ -68,6 +81,8 @@ class DataFullLogQanapiFlowLog(BaseModel):
     created_at: Optional[datetime] = None
 
     email: Optional[str] = None
+
+    metadata: Optional[DataFullLogQanapiFlowLogMetadata] = None
 
     request_id: Optional[str] = None
 

@@ -13,8 +13,10 @@ from .log_activity_params import LogActivityParams as LogActivityParams
 from .log_unified_response import LogUnifiedResponse as LogUnifiedResponse
 from .api_key_list_response import APIKeyListResponse as APIKeyListResponse
 from .log_activity_response import LogActivityResponse as LogActivityResponse
+from .encryption_swap_params import EncryptionSwapParams as EncryptionSwapParams
 from .log_qanapi_flow_params import LogQanapiFlowParams as LogQanapiFlowParams
 from .api_key_rotate_response import APIKeyRotateResponse as APIKeyRotateResponse
+from .encryption_swap_response import EncryptionSwapResponse as EncryptionSwapResponse
 from .log_qanapi_flow_response import LogQanapiFlowResponse as LogQanapiFlowResponse
 from .encryption_decrypt_params import EncryptionDecryptParams as EncryptionDecryptParams
 from .encryption_encrypt_params import EncryptionEncryptParams as EncryptionEncryptParams

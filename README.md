@@ -118,24 +118,6 @@ Nested request parameters are [TypedDicts](https://docs.python.org/3/library/typ
 
 Typed requests and responses provide autocomplete and documentation within your editor. If you would like to see type errors in VS Code to help catch bugs earlier, set `python.analysis.typeCheckingMode` to `basic`.
 
-## Nested params
-
-Nested parameters are dictionaries, typed using `TypedDict`, for example:
-
-```python
-from qanapi import Qanapi
-
-client = Qanapi(
-    subdomain="My-Subdomain",
-)
-
-response = client.v2.encrypt.encrypt_data(
-    data={"password": "bar"},
-    access={"acl": ["admin"]},
-)
-print(response.access)
-```
-
 ## Handling errors
 
 When the library is unable to connect to the API (for example, due to network connection problems or a timeout), a subclass of `qanapi.APIConnectionError` is raised.

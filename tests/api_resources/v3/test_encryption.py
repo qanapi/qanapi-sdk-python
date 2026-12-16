@@ -10,6 +10,7 @@ import pytest
 from qanapi import Qanapi, AsyncQanapi
 from tests.utils import assert_matches_type
 from qanapi.types.v3 import (
+    EncryptionSwapResponse,
     EncryptionDecryptResponse,
     EncryptionEncryptResponse,
 )
@@ -186,6 +187,83 @@ class TestEncryption:
                 x_qanapi_fields="x-qanapi-fields",
             )
 
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_swap(self, client: Qanapi) -> None:
+        encryption = client.v3.encryption.swap(
+            target_proxy="targetProxy",
+            proxy="proxy",
+            data=[
+                "qanapi:MQ:MDFreWVwc2hkMjE2d2N2dHlyZ3NtbXR0M2M:Un9XLlZVXEhQVK/+MiOAiw:$",
+                "qanapi:MQ:MDFreWVwc2hkOTUwMTkwejUya3I5eHM4OGI:F9ArUSbZ9qrfjX7zN+Fk/Q:$",
+                "qanapi:not-a-valid-encrypted-string",
+            ],
+        )
+        assert_matches_type(EncryptionSwapResponse, encryption, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_swap(self, client: Qanapi) -> None:
+        response = client.v3.encryption.with_raw_response.swap(
+            target_proxy="targetProxy",
+            proxy="proxy",
+            data=[
+                "qanapi:MQ:MDFreWVwc2hkMjE2d2N2dHlyZ3NtbXR0M2M:Un9XLlZVXEhQVK/+MiOAiw:$",
+                "qanapi:MQ:MDFreWVwc2hkOTUwMTkwejUya3I5eHM4OGI:F9ArUSbZ9qrfjX7zN+Fk/Q:$",
+                "qanapi:not-a-valid-encrypted-string",
+            ],
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        encryption = response.parse()
+        assert_matches_type(EncryptionSwapResponse, encryption, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_swap(self, client: Qanapi) -> None:
+        with client.v3.encryption.with_streaming_response.swap(
+            target_proxy="targetProxy",
+            proxy="proxy",
+            data=[
+                "qanapi:MQ:MDFreWVwc2hkMjE2d2N2dHlyZ3NtbXR0M2M:Un9XLlZVXEhQVK/+MiOAiw:$",
+                "qanapi:MQ:MDFreWVwc2hkOTUwMTkwejUya3I5eHM4OGI:F9ArUSbZ9qrfjX7zN+Fk/Q:$",
+                "qanapi:not-a-valid-encrypted-string",
+            ],
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            encryption = response.parse()
+            assert_matches_type(EncryptionSwapResponse, encryption, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_swap(self, client: Qanapi) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `proxy` but received ''"):
+            client.v3.encryption.with_raw_response.swap(
+                target_proxy="targetProxy",
+                proxy="",
+                data=[
+                    "qanapi:MQ:MDFreWVwc2hkMjE2d2N2dHlyZ3NtbXR0M2M:Un9XLlZVXEhQVK/+MiOAiw:$",
+                    "qanapi:MQ:MDFreWVwc2hkOTUwMTkwejUya3I5eHM4OGI:F9ArUSbZ9qrfjX7zN+Fk/Q:$",
+                    "qanapi:not-a-valid-encrypted-string",
+                ],
+            )
+
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `target_proxy` but received ''"):
+            client.v3.encryption.with_raw_response.swap(
+                target_proxy="",
+                proxy="proxy",
+                data=[
+                    "qanapi:MQ:MDFreWVwc2hkMjE2d2N2dHlyZ3NtbXR0M2M:Un9XLlZVXEhQVK/+MiOAiw:$",
+                    "qanapi:MQ:MDFreWVwc2hkOTUwMTkwejUya3I5eHM4OGI:F9ArUSbZ9qrfjX7zN+Fk/Q:$",
+                    "qanapi:not-a-valid-encrypted-string",
+                ],
+            )
+
 
 class TestAsyncEncryption:
     parametrize = pytest.mark.parametrize(
@@ -356,4 +434,81 @@ class TestAsyncEncryption:
                     "address": "bar",
                 },
                 x_qanapi_fields="x-qanapi-fields",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_swap(self, async_client: AsyncQanapi) -> None:
+        encryption = await async_client.v3.encryption.swap(
+            target_proxy="targetProxy",
+            proxy="proxy",
+            data=[
+                "qanapi:MQ:MDFreWVwc2hkMjE2d2N2dHlyZ3NtbXR0M2M:Un9XLlZVXEhQVK/+MiOAiw:$",
+                "qanapi:MQ:MDFreWVwc2hkOTUwMTkwejUya3I5eHM4OGI:F9ArUSbZ9qrfjX7zN+Fk/Q:$",
+                "qanapi:not-a-valid-encrypted-string",
+            ],
+        )
+        assert_matches_type(EncryptionSwapResponse, encryption, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_swap(self, async_client: AsyncQanapi) -> None:
+        response = await async_client.v3.encryption.with_raw_response.swap(
+            target_proxy="targetProxy",
+            proxy="proxy",
+            data=[
+                "qanapi:MQ:MDFreWVwc2hkMjE2d2N2dHlyZ3NtbXR0M2M:Un9XLlZVXEhQVK/+MiOAiw:$",
+                "qanapi:MQ:MDFreWVwc2hkOTUwMTkwejUya3I5eHM4OGI:F9ArUSbZ9qrfjX7zN+Fk/Q:$",
+                "qanapi:not-a-valid-encrypted-string",
+            ],
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        encryption = await response.parse()
+        assert_matches_type(EncryptionSwapResponse, encryption, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_swap(self, async_client: AsyncQanapi) -> None:
+        async with async_client.v3.encryption.with_streaming_response.swap(
+            target_proxy="targetProxy",
+            proxy="proxy",
+            data=[
+                "qanapi:MQ:MDFreWVwc2hkMjE2d2N2dHlyZ3NtbXR0M2M:Un9XLlZVXEhQVK/+MiOAiw:$",
+                "qanapi:MQ:MDFreWVwc2hkOTUwMTkwejUya3I5eHM4OGI:F9ArUSbZ9qrfjX7zN+Fk/Q:$",
+                "qanapi:not-a-valid-encrypted-string",
+            ],
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            encryption = await response.parse()
+            assert_matches_type(EncryptionSwapResponse, encryption, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_swap(self, async_client: AsyncQanapi) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `proxy` but received ''"):
+            await async_client.v3.encryption.with_raw_response.swap(
+                target_proxy="targetProxy",
+                proxy="",
+                data=[
+                    "qanapi:MQ:MDFreWVwc2hkMjE2d2N2dHlyZ3NtbXR0M2M:Un9XLlZVXEhQVK/+MiOAiw:$",
+                    "qanapi:MQ:MDFreWVwc2hkOTUwMTkwejUya3I5eHM4OGI:F9ArUSbZ9qrfjX7zN+Fk/Q:$",
+                    "qanapi:not-a-valid-encrypted-string",
+                ],
+            )
+
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `target_proxy` but received ''"):
+            await async_client.v3.encryption.with_raw_response.swap(
+                target_proxy="",
+                proxy="proxy",
+                data=[
+                    "qanapi:MQ:MDFreWVwc2hkMjE2d2N2dHlyZ3NtbXR0M2M:Un9XLlZVXEhQVK/+MiOAiw:$",
+                    "qanapi:MQ:MDFreWVwc2hkOTUwMTkwejUya3I5eHM4OGI:F9ArUSbZ9qrfjX7zN+Fk/Q:$",
+                    "qanapi:not-a-valid-encrypted-string",
+                ],
             )
