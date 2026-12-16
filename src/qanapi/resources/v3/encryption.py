@@ -9,7 +9,7 @@ import httpx
 from ..._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
 from ..._utils import path_template, maybe_transform, strip_not_given, async_maybe_transform
 from ..._compat import cached_property
-from ...types.v3 import encryption_decrypt_params, encryption_encrypt_params, encryption_swaping_params
+from ...types.v3 import encryption_swap_params, encryption_decrypt_params, encryption_encrypt_params
 from ..._resource import SyncAPIResource, AsyncAPIResource
 from ..._response import (
     to_raw_response_wrapper,
@@ -18,9 +18,9 @@ from ..._response import (
     async_to_streamed_response_wrapper,
 )
 from ..._base_client import make_request_options
+from ...types.v3.encryption_swap_response import EncryptionSwapResponse
 from ...types.v3.encryption_decrypt_response import EncryptionDecryptResponse
 from ...types.v3.encryption_encrypt_response import EncryptionEncryptResponse
-from ...types.v3.encryption_swaping_response import EncryptionSwapingResponse
 
 __all__ = ["EncryptionResource", "AsyncEncryptionResource"]
 
@@ -136,7 +136,7 @@ class EncryptionResource(SyncAPIResource):
             cast_to=EncryptionEncryptResponse,
         )
 
-    def swaping(
+    def swap(
         self,
         target_proxy: str,
         *,
@@ -148,7 +148,7 @@ class EncryptionResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> EncryptionSwapingResponse:
+    ) -> EncryptionSwapResponse:
         """
         Decrypts up to 100 strings with the source encryption configuration and encrypts
         them again with the target encryption configuration. Each string keeps the
@@ -175,11 +175,11 @@ class EncryptionResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `target_proxy` but received {target_proxy!r}")
         return self._post(
             path_template("/v3/encryption/{proxy}/swap/{target_proxy}", proxy=proxy, target_proxy=target_proxy),
-            body=maybe_transform({"data": data}, encryption_swaping_params.EncryptionSwapingParams),
+            body=maybe_transform({"data": data}, encryption_swap_params.EncryptionSwapParams),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=EncryptionSwapingResponse,
+            cast_to=EncryptionSwapResponse,
         )
 
 
@@ -294,7 +294,7 @@ class AsyncEncryptionResource(AsyncAPIResource):
             cast_to=EncryptionEncryptResponse,
         )
 
-    async def swaping(
+    async def swap(
         self,
         target_proxy: str,
         *,
@@ -306,7 +306,7 @@ class AsyncEncryptionResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> EncryptionSwapingResponse:
+    ) -> EncryptionSwapResponse:
         """
         Decrypts up to 100 strings with the source encryption configuration and encrypts
         them again with the target encryption configuration. Each string keeps the
@@ -333,11 +333,11 @@ class AsyncEncryptionResource(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `target_proxy` but received {target_proxy!r}")
         return await self._post(
             path_template("/v3/encryption/{proxy}/swap/{target_proxy}", proxy=proxy, target_proxy=target_proxy),
-            body=await async_maybe_transform({"data": data}, encryption_swaping_params.EncryptionSwapingParams),
+            body=await async_maybe_transform({"data": data}, encryption_swap_params.EncryptionSwapParams),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=EncryptionSwapingResponse,
+            cast_to=EncryptionSwapResponse,
         )
 
 
@@ -351,8 +351,8 @@ class EncryptionResourceWithRawResponse:
         self.encrypt = to_raw_response_wrapper(
             encryption.encrypt,
         )
-        self.swaping = to_raw_response_wrapper(
-            encryption.swaping,
+        self.swap = to_raw_response_wrapper(
+            encryption.swap,
         )
 
 
@@ -366,8 +366,8 @@ class AsyncEncryptionResourceWithRawResponse:
         self.encrypt = async_to_raw_response_wrapper(
             encryption.encrypt,
         )
-        self.swaping = async_to_raw_response_wrapper(
-            encryption.swaping,
+        self.swap = async_to_raw_response_wrapper(
+            encryption.swap,
         )
 
 
@@ -381,8 +381,8 @@ class EncryptionResourceWithStreamingResponse:
         self.encrypt = to_streamed_response_wrapper(
             encryption.encrypt,
         )
-        self.swaping = to_streamed_response_wrapper(
-            encryption.swaping,
+        self.swap = to_streamed_response_wrapper(
+            encryption.swap,
         )
 
 
@@ -396,6 +396,6 @@ class AsyncEncryptionResourceWithStreamingResponse:
         self.encrypt = async_to_streamed_response_wrapper(
             encryption.encrypt,
         )
-        self.swaping = async_to_streamed_response_wrapper(
-            encryption.swaping,
+        self.swap = async_to_streamed_response_wrapper(
+            encryption.swap,
         )
